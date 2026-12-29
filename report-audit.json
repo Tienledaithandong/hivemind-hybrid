@@ -1,0 +1,245 @@
+{
+  "printed_values": 216,
+  "printed_differences": [],
+  "tables": {
+    "e1_alpha": {
+      "rows": 6,
+      "differences": 0
+    },
+    "e2a_calib": {
+      "rows": 10,
+      "differences": 0
+    },
+    "beff": {
+      "rows": 18,
+      "differences": 0
+    },
+    "e2d_beff": {
+      "rows": 10,
+      "differences": 0
+    },
+    "e2d_a005": {
+      "rows": 2,
+      "differences": 0
+    },
+    "e2d_a01": {
+      "rows": 3,
+      "differences": 0
+    },
+    "e2d_a02": {
+      "rows": 5,
+      "differences": 0
+    },
+    "e3_t90": {
+      "rows": 3,
+      "differences": 0
+    },
+    "e4_t90": {
+      "rows": 3,
+      "differences": 0
+    },
+    "demo_curve": {
+      "rows": 50,
+      "differences": 0
+    },
+    "crossings": {
+      "rows": 1200,
+      "differences": 0
+    },
+    "paired": {
+      "rows": 36,
+      "differences": 0
+    },
+    "controls": {
+      "rows": 24,
+      "differences": 0
+    }
+  },
+  "csv_rows": 1370,
+  "csv_differences": [],
+  "analysis_count": 11,
+  "analysis_differences": [
+    {
+      "file": "e1_lockin/analysis.json",
+      "field": "/fit/alpha/ci_high",
+      "report": 14.817411586569996,
+      "new": 14.817411586569987,
+      "delta": 8.881784197001252e-15
+    },
+    {
+      "file": "e1_lockin/analysis.json",
+      "field": "/fit/alpha/ci_low",
+      "report": 14.624233886852327,
+      "new": 14.624233886852323,
+      "delta": 3.552713678800501e-15
+    },
+    {
+      "file": "e1_lockin/analysis.json",
+      "field": "/fit/alpha/coef",
+      "report": 14.72335961027251,
+      "new": 14.723359610272498,
+      "delta": 1.2434497875801753e-14
+    },
+    {
+      "file": "e1_lockin/analysis.json",
+      "field": "/fit/gap/ci_high",
+      "report": 0.31562052150442493,
+      "new": 0.31562052150442543,
+      "delta": 4.996003610813204e-16
+    },
+    {
+      "file": "e1_lockin/analysis.json",
+      "field": "/fit/gap/ci_low",
+      "report": 0.10276820165009885,
+      "new": 0.10276820165010288,
+      "delta": 4.0245584642661925e-15
+    },
+    {
+      "file": "e1_lockin/analysis.json",
+      "field": "/fit/gap/coef",
+      "report": 0.21065423162266406,
+      "new": 0.21065423162266128,
+      "delta": 2.7755575615628914e-15
+    },
+    {
+      "file": "e1_lockin/analysis.json",
+      "field": "/fit/intercept/ci_high",
+      "report": -1.7032060047209194,
+      "new": -1.703206004720919,
+      "delta": 4.440892098500626e-16
+    },
+    {
+      "file": "e2d_small_beta/analysis.json",
+      "field": "/loglog/alpha_term",
+      "report": 0.3080888599438592,
+      "new": 0.30808885994385926,
+      "delta": 5.551115123125783e-17
+    },
+    {
+      "file": "e2d_small_beta/analysis.json",
+      "field": "/loglog/alpha_term_ci/0",
+      "report": 0.1696504754184874,
+      "new": 0.16965047541848688,
+      "delta": 5.273559366969494e-16
+    },
+    {
+      "file": "e2d_small_beta/analysis.json",
+      "field": "/loglog/alpha_term_ci/1",
+      "report": 0.38338583469841087,
+      "new": 0.38338583469841014,
+      "delta": 7.216449660063518e-16
+    },
+    {
+      "file": "e2d_small_beta/analysis.json",
+      "field": "/loglog/intercept",
+      "report": 7.309084885376492,
+      "new": 7.309084885376489,
+      "delta": 2.6645352591003757e-15
+    },
+    {
+      "file": "e2d_small_beta/analysis.json",
+      "field": "/loglog/slope",
+      "report": 1.2441817000823918,
+      "new": 1.2441817000823914,
+      "delta": 4.440892098500626e-16
+    },
+    {
+      "file": "e2d_small_beta/analysis.json",
+      "field": "/loglog/slope_ci/1",
+      "report": 1.2799834931021055,
+      "new": 1.2799834931021052,
+      "delta": 2.220446049250313e-16
+    },
+    {
+      "file": "e2d_small_beta/analysis.json",
+      "field": "/loglog/slope_with_alpha",
+      "report": 1.2617798440711552,
+      "new": 1.261779844071155,
+      "delta": 2.220446049250313e-16
+    },
+    {
+      "file": "e2d_small_beta/analysis.json",
+      "field": "/loglog/slope_with_alpha_ci/0",
+      "report": 1.100521186979796,
+      "new": 1.1005211869797957,
+      "delta": 2.220446049250313e-16
+    },
+    {
+      "file": "e4_ac/analysis_ac.json",
+      "field": "/exploratory/6/t90/rel_ci/0",
+      "report": -0.1420609378009524,
+      "new": -0.14206093780095252,
+      "delta": 1.1102230246251565e-16
+    },
+    {
+      "file": "e4_ac/analysis_ac.json",
+      "field": "/h4/ratematched/rows/10/t90/rel_ci/0",
+      "report": -0.5838522057514501,
+      "new": -0.58385220575145,
+      "delta": 1.1102230246251565e-16
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/aggregate/1/p_f_reduce",
+      "report": 0.8285485178320652,
+      "new": 0.8285485178320651,
+      "delta": 1.1102230246251565e-16
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/cells/44/p/f_reduce",
+      "report": 0.04704942676655044,
+      "new": 0.047049426766550384,
+      "delta": 5.551115123125783e-17
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/cells/44/p_improve_hu1",
+      "report": 0.04704942676655044,
+      "new": 0.047049426766550384,
+      "delta": 5.551115123125783e-17
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/cells/44/p_improve_hu2",
+      "report": 0.04704942676655044,
+      "new": 0.047049426766550384,
+      "delta": 5.551115123125783e-17
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/cells/47/p/f_reduce",
+      "report": 0.8285485178320652,
+      "new": 0.8285485178320651,
+      "delta": 1.1102230246251565e-16
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/cells/47/p_improve_hu1",
+      "report": 0.8285485178320652,
+      "new": 0.8285485178320651,
+      "delta": 1.1102230246251565e-16
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/cells/47/p_improve_hu2",
+      "report": 0.8285485178320652,
+      "new": 0.8285485178320651,
+      "delta": 1.1102230246251565e-16
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/cells/60/t90_ratio",
+      "report": 2.2353629500232466,
+      "new": 2.235362950023246,
+      "delta": 4.440892098500626e-16
+    },
+    {
+      "file": "e4_hu/analysis_hu.json",
+      "field": "/cells/63/p/f_reduce",
+      "report": 0.040857502567636095,
+      "new": 0.040857502567635984,
+      "delta": 1.1102230246251565e-16
+    }
+  ]
+}
