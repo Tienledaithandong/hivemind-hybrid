@@ -1,0 +1,39 @@
+exp_id: e0_reproduce
+description: >
+  Gate: the vectorised re-implementation must reproduce the Step-2 diagnostics
+  run on the original baseline code (N=200, 5 seeds there, 200 runs here).
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.0, partners: complete}
+  train: {steps: 3000, horizon_c: null, log_every: 50}
+  seed: 0
+
+cases:
+  - {name: pure_cl_a0.1, set: {}}
+  - {name: a0.1_b0.1, set: {coupling.beta: 0.1}}
+  - {name: a0.1_b0.5, set: {coupling.beta: 0.5}}
+  - {name: a0.1_b0.9, set: {coupling.beta: 0.9}}
+  - {name: pure_imitation_b0.5, set: {rl.alpha: 0.0, coupling.beta: 0.5}}
+  - {name: t90_a0.05_b0.05,
+     set: {rl.alpha: 0.05, coupling.beta: 0.05, train.steps: 2000}}
+  - {name: t90_a0.05_b0.5,
+     set: {rl.alpha: 0.05, coupling.beta: 0.5, train.steps: 2000}}
+
+# Step-2 numbers measured with the ORIGINAL code (HiveMindRL/src), 5 seeds.
+reference:
+  checks:
+    - {case: pure_cl_a0.1, metric: f_lock, kind: proportion, value: 0.593, n: 1000}
+    - {case: pure_cl_a0.1, metric: f_ok, kind: proportion, value: 0.407, n: 1000}
+    - {case: a0.1_b0.1, metric: f_lock, kind: upper_bound, value: 0.02}
+    - {case: a0.1_b0.5, metric: f_lock, kind: upper_bound, value: 0.02}
+    - {case: a0.1_b0.9, metric: f_lock, kind: upper_bound, value: 0.02}
+    - {case: a0.1_b0.1, metric: f_ok, kind: lower_bound, value: 0.98}
+    - {case: pure_imitation_b0.5, metric: p_opt_final, kind: exact,
+       value: 0.1, tol: 0.00001}
+    - {case: t90_a0.05_b0.05, metric: t90, kind: samples,
+       values: [1583, 1170, 1344, 1561, 1564]}
+    - {case: t90_a0.05_b0.5, metric: t90, kind: samples,
+       values: [1399, 1118, 1581, 1740, 1610]}

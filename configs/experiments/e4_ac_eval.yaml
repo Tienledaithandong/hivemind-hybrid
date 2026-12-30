@@ -1,0 +1,402 @@
+exp_id: e4_ac
+description: 'E4 research ideas Ac1 (Fermi-EMA imitation) and Ac2 (Maynard-CL) on EVALUATION
+  seed 0 (R=200, N=200), hyper-parameters tuned per cell on seeds >= 10000 (results/e4_ac_tuning/selected.json).
+  Rate-matched control for Ac1: coupling constant_rate p=0.5. Baseline and neutral_matched
+  cells of the main grid are read from results/e3_success_signal (same config hash). Cells
+  prefixed x_ are the exploratory small-beta set (outside the plan).'
+base:
+  env:
+    name: linear
+    preset: evenly spaced
+    n_action: 10
+    gap: 0.1
+  population:
+    runs: 200
+    size: 200
+  rl:
+    name: cl
+    alpha: 0.1
+  coupling:
+    name: success
+    beta: 0.05
+    partners: complete
+  train:
+    steps: null
+    horizon_c: 150
+    log_every: 100
+  seed: 0
+cases:
+- name: ac1_near_zero_a0.05_b0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_near_zero_a0.05_b0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_near_zero_a0.05_b0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 8.0
+- name: ac1_near_zero_a0.05_b0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_near_zero_a0.05_b0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_near_zero_a0.05_b0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 8.0
+- name: ac1_near_zero_a0.1_b0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_near_zero_a0.1_b0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_near_zero_a0.1_b0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 8.0
+- name: ac1_near_zero_a0.1_b0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_near_zero_a0.1_b0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_near_zero_a0.1_b0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 8.0
+- name: ac1_evenly_spaced_a0.05_b0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_evenly_spaced_a0.05_b0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_evenly_spaced_a0.05_b0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: ac1_evenly_spaced_a0.05_b0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_evenly_spaced_a0.05_b0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_evenly_spaced_a0.05_b0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: ac1_evenly_spaced_a0.1_b0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_evenly_spaced_a0.1_b0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_evenly_spaced_a0.1_b0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: ac1_evenly_spaced_a0.1_b0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_evenly_spaced_a0.1_b0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_evenly_spaced_a0.1_b0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: ac1_near_one_a0.05_b0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_near_one_a0.05_b0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_near_one_a0.05_b0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: ac1_near_one_a0.05_b0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_near_one_a0.05_b0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_near_one_a0.05_b0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: ac1_near_one_a0.1_b0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_near_one_a0.1_b0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_near_one_a0.1_b0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: ac1_near_one_a0.1_b0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.2
+      s: 30.0
+- name: ratematched_near_one_a0.1_b0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_near_one_a0.1_b0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: ac1_x_evenly_spaced_a0.1_b0.002
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.1
+      s: 30.0
+- name: ratematched_x_evenly_spaced_a0.1_b0.002
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_x_evenly_spaced_a0.1_b0.002
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.01
+      cap: 3.0
+- name: baseline_x_evenly_spaced_a0.1_b0.002
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+- name: ac1_x_evenly_spaced_a0.1_b0.01
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.01
+    coupling.name: fermi_ema
+    coupling.params:
+      eta: 0.1
+      s: 30.0
+- name: ratematched_x_evenly_spaced_a0.1_b0.01
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.01
+    coupling.name: constant_rate
+    coupling.params:
+      p: 0.5
+- name: ac2_x_evenly_spaced_a0.1_b0.01
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.01
+    rl.name: mcl
+    rl.params:
+      eta_b: 0.003
+      cap: 3.0
+- name: baseline_x_evenly_spaced_a0.1_b0.01
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.01

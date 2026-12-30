@@ -1,0 +1,61 @@
+exp_id: e2a_pcl_calibration
+description: >
+  E2(a) of docs/03_experiment_plan.md: P-CL calibration curve. Independent CL
+  agents, each updating with the mean of B samples per step (population.kind:
+  batch; see src/hivemind/batch_population.py). F_lock(B) at every alpha, used
+  in E2(b) to read off B_eff. B = 200 (= N of E2b) is added to the plan's
+  powers of two so that prediction (iii) is tested at exactly B = N.
+  Horizon: tau = alpha*t = 150 for alpha >= 0.05 and 300 for alpha = 0.02
+  (E1b: alpha = 0.02 needs tau = 300 to converge). Agents are independent, so
+  size = 20 per run (200 runs) suffices; the bootstrap unit stays the run.
+  Evaluation seed 0, gap 0.1, evenly spaced arms.
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 20, kind: batch, batch: 1}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: none, beta: 0.0, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 200}
+  seed: 0
+
+cases:
+  - {name: a0.02_B1, set: {rl.alpha: 0.02, population.batch: 1, train.horizon_c: 300}}
+  - {name: a0.02_B2, set: {rl.alpha: 0.02, population.batch: 2, train.horizon_c: 300}}
+  - {name: a0.02_B4, set: {rl.alpha: 0.02, population.batch: 4, train.horizon_c: 300}}
+  - {name: a0.02_B8, set: {rl.alpha: 0.02, population.batch: 8, train.horizon_c: 300}}
+  - {name: a0.02_B16, set: {rl.alpha: 0.02, population.batch: 16, train.horizon_c: 300}}
+  - {name: a0.02_B32, set: {rl.alpha: 0.02, population.batch: 32, train.horizon_c: 300}}
+  - {name: a0.02_B64, set: {rl.alpha: 0.02, population.batch: 64, train.horizon_c: 300}}
+  - {name: a0.02_B128, set: {rl.alpha: 0.02, population.batch: 128, train.horizon_c: 300}}
+  - {name: a0.02_B200, set: {rl.alpha: 0.02, population.batch: 200, train.horizon_c: 300}}
+  - {name: a0.02_B256, set: {rl.alpha: 0.02, population.batch: 256, train.horizon_c: 300}}
+  - {name: a0.05_B1, set: {rl.alpha: 0.05, population.batch: 1}}
+  - {name: a0.05_B2, set: {rl.alpha: 0.05, population.batch: 2}}
+  - {name: a0.05_B4, set: {rl.alpha: 0.05, population.batch: 4}}
+  - {name: a0.05_B8, set: {rl.alpha: 0.05, population.batch: 8}}
+  - {name: a0.05_B16, set: {rl.alpha: 0.05, population.batch: 16}}
+  - {name: a0.05_B32, set: {rl.alpha: 0.05, population.batch: 32}}
+  - {name: a0.05_B64, set: {rl.alpha: 0.05, population.batch: 64}}
+  - {name: a0.05_B128, set: {rl.alpha: 0.05, population.batch: 128}}
+  - {name: a0.05_B200, set: {rl.alpha: 0.05, population.batch: 200}}
+  - {name: a0.05_B256, set: {rl.alpha: 0.05, population.batch: 256}}
+  - {name: a0.1_B1, set: {rl.alpha: 0.1, population.batch: 1}}
+  - {name: a0.1_B2, set: {rl.alpha: 0.1, population.batch: 2}}
+  - {name: a0.1_B4, set: {rl.alpha: 0.1, population.batch: 4}}
+  - {name: a0.1_B8, set: {rl.alpha: 0.1, population.batch: 8}}
+  - {name: a0.1_B16, set: {rl.alpha: 0.1, population.batch: 16}}
+  - {name: a0.1_B32, set: {rl.alpha: 0.1, population.batch: 32}}
+  - {name: a0.1_B64, set: {rl.alpha: 0.1, population.batch: 64}}
+  - {name: a0.1_B128, set: {rl.alpha: 0.1, population.batch: 128}}
+  - {name: a0.1_B200, set: {rl.alpha: 0.1, population.batch: 200}}
+  - {name: a0.1_B256, set: {rl.alpha: 0.1, population.batch: 256}}
+  - {name: a0.2_B1, set: {rl.alpha: 0.2, population.batch: 1}}
+  - {name: a0.2_B2, set: {rl.alpha: 0.2, population.batch: 2}}
+  - {name: a0.2_B4, set: {rl.alpha: 0.2, population.batch: 4}}
+  - {name: a0.2_B8, set: {rl.alpha: 0.2, population.batch: 8}}
+  - {name: a0.2_B16, set: {rl.alpha: 0.2, population.batch: 16}}
+  - {name: a0.2_B32, set: {rl.alpha: 0.2, population.batch: 32}}
+  - {name: a0.2_B64, set: {rl.alpha: 0.2, population.batch: 64}}
+  - {name: a0.2_B128, set: {rl.alpha: 0.2, population.batch: 128}}
+  - {name: a0.2_B200, set: {rl.alpha: 0.2, population.batch: 200}}
+  - {name: a0.2_B256, set: {rl.alpha: 0.2, population.batch: 256}}

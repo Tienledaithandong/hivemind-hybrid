@@ -1,0 +1,22 @@
+exp_id: e1b_small_alpha
+description: >
+  Follow-up to E1 (docs/04b_e1_lockin.md). Does pure-CL lock-in keep falling as
+  alpha -> 0 (Borgers-Sarin limit), or was 0.104 at alpha=0.02 just an
+  unconverged value? Extends alpha down to 0.005 at tau = alpha*t = 150, and
+  doubles the horizon (tau = 300) for alpha in {0.02, 0.01} to check
+  convergence (F_undecided should shrink; F_lock may rise).
+  gap fixed at 0.1 because E1 showed gap is nearly irrelevant.
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.0, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 100}
+  seed: 0
+
+cases:
+  - {name: a0.005_tau150, set: {rl.alpha: 0.005}}
+  - {name: a0.01_tau150,  set: {rl.alpha: 0.01}}
+  - {name: a0.02_tau300,  set: {rl.alpha: 0.02, train.horizon_c: 300}}
+  - {name: a0.01_tau300,  set: {rl.alpha: 0.01, train.horizon_c: 300}}

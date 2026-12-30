@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô phỏng đàn ong chọn tổ - HiveMind-Hybrid</title>
+<style>
+  :root {
+    --navy: #1F3A5F; --blue: #2E75B6; --teal: #2A9D8F; --amber: #E09F3E;
+    --red: #C0392B; --grid: #D5DBE3; --bg: #F6F8FB; --ink: #1d2733;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--navy); color: #fff; padding: 10px 18px; }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 2px 0 0; font-size: 12px; opacity: .85; }
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 14px; padding: 14px; align-items: start; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .card { background: #fff; border: 1px solid var(--grid); border-radius: 8px; padding: 12px; }
+  .card h2 { margin: 0 0 8px; font-size: 14px; color: var(--navy); }
+  fieldset { border: 1px solid var(--grid); border-radius: 6px; margin: 0 0 10px; padding: 8px 10px; }
+  legend { font-weight: 600; font-size: 12px; color: var(--navy); padding: 0 4px; }
+  .row { display: grid; grid-template-columns: 1fr 78px; gap: 6px 8px; align-items: center; margin: 5px 0; }
+  .row label { font-size: 12.5px; }
+  .row input[type=range] { grid-column: 1 / 3; width: 100%; margin: -2px 0 2px; }
+  input[type=number], select { width: 100%; padding: 3px 5px; border: 1px solid #b9c3d0; border-radius: 4px; font: inherit; }
+  select { margin: 3px 0; }
+  .hint { font-size: 11.5px; color: #55657a; margin: 2px 0 4px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 6px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #eaf0f8; }
+  button.primary { background: var(--navy); color: #fff; }
+  button.primary:hover:not(:disabled) { background: #2a4d7c; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .step { margin-left: auto; font-weight: 600; }
+  .interval { display: flex; align-items: center; gap: 4px; font-size: 12.5px; }
+  .interval input { width: 70px; }
+  .error { background: #fdecea; border: 1px solid #e6a39b; color: #8a1f12; padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; display: none; }
+  .panels { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  .panel h3 { margin: 0 0 2px; font-size: 14px; }
+  .panel .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; color: #fff; margin-left: 6px; vertical-align: 1px; }
+  .tag.goc { background: var(--blue); } .tag.cai_tien { background: var(--teal); } .tag.tham_khao { background: #8E9AAF; }
+  canvas { width: 100%; height: auto; aspect-ratio: auto; display: block; border: 1px solid var(--grid); border-radius: 6px; background: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px; font-size: 12.5px; margin: 6px 0; }
+  .stats b { font-variant-numeric: tabular-nums; }
+  .legend { font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mô phỏng đàn ong chọn tổ</h1>
+  <p>Ong là agent, tổ là arm của bandit.</p>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="card">
+      <h2>Cấu hình</h2>
+      <fieldset>
+        <legend>Cấu hình mẫu</legend>
+        <select id="scenario"></select>
+      </fieldset>
+      <fieldset id="common-main"><legend>Quần thể và học</legend></fieldset>
+      <fieldset>
+        <legend>Thuật toán</legend>
+        <label><input type="checkbox" id="compare" checked> So sánh hai thuật toán (cùng hạt giống)</label>
+        <div id="algo-a"></div>
+        <div id="algo-b"></div>
+      </fieldset>
+      <details>
+        <summary><b>Cấu hình nâng cao</b></summary>
+        <fieldset id="common-adv" style="margin-top:8px"><legend>Tham số khác</legend></fieldset>
+        <fieldset><legend>Môi trường</legend>
+          <select id="preset"></select>
+          <div class="hint">near zero: reward thấp; near one: reward cao.</div>
+        </fieldset>
+      </details>
+      <button class="primary" id="apply" style="width:100%">Áp dụng cấu hình (đặt lại)</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="controls">
+      <button class="primary" id="run">▶ Chạy</button>
+      <button id="next">Bước tiếp ⏭</button>
+      <button id="prev">⏮ Quay lại</button>
+      <span class="interval">mỗi <input type="number" id="interval" value="500" min="50" max="5000" step="50"> ms/bước</span>
+      <span class="step" id="stepLabel">Bước 0</span>
+    </div>
+    <div class="error" id="error"></div>
+    <div class="panels" id="panels"></div>
+    <div class="legend card" style="margin-top:12px">
+      <span><span class="dot" style="background:#2A9D8F"></span>ong đã chốt đúng tổ tốt nhất (π &gt; theta)</span>
+      <span><span class="dot" style="background:#C0392B"></span>ong lock-in vào tổ sai</span>
+      <span><span class="dot" style="background:#E09F3E"></span>ong chưa quyết định</span>
+      <span><span class="dot" style="background:#fff;border:2px solid #E0B000"></span>viền vàng: tổ tốt nhất</span>
+      <span>Phím tắt: Space, ←, →</span>
+    </div>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+const COLORS = { 0: "#E09F3E", 1: "#2A9D8F", 2: "#C0392B" };
+const SCENARIOS = [
+  { name: "Gốc so với cải tiến Ac1 (mặc định)", common: { n_bees: 200, n_nests: 10, alpha: 0.1, beta: 0.2 }, preset: "evenly spaced",
+    panels: [{ algorithm: "baseline" }, { algorithm: "ac1" }] },
+  { name: "Lock-in: CL thuần so với CL + imitation", common: { n_bees: 200, n_nests: 10, alpha: 0.1, beta: 0.05 }, preset: "evenly spaced",
+    panels: [{ algorithm: "cl_only" }, { algorithm: "baseline" }] },
+  { name: "Reward cao (near one): gốc so với Ac1", common: { n_bees: 200, n_nests: 10, alpha: 0.1, beta: 0.2 }, preset: "near one",
+    panels: [{ algorithm: "baseline" }, { algorithm: "ac1" }] },
+  { name: "Ít ong, nhiều tổ (khó hơn)", common: { n_bees: 40, n_nests: 20, alpha: 0.1, beta: 0.1 }, preset: "evenly spaced",
+    panels: [{ algorithm: "baseline" }, { algorithm: "ac1" }] },
+];
+const SLIDERS = new Set(["n_bees", "n_nests", "alpha", "beta"]);
+
+const app = { meta: null, hist: [], infos: [], cursor: 0, running: false, busy: false, timer: null,
+              algoParams: [{}, {}], algoKeys: ["baseline", "ac1"] };
+const $ = (id) => document.getElementById(id);
+
+async function api(path, body) {
+  const init = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const response = await fetch(path, init);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || response.statusText);
+  return data;
+}
+
+function showError(message) {
+  const box = $("error");
+  box.textContent = message || "";
+  box.style.display = message ? "block" : "none";
+}
+
+/* ---------- forms ---------- */
+function addNumberRow(parent, spec, onChange) {
+  const row = document.createElement("div");
+  row.className = "row";
+  const label = document.createElement("label");
+  label.textContent = spec.label;
+  label.title = spec.help || "";
+  const number = document.createElement("input");
+  number.type = "number"; number.id = "c_" + spec.key;
+  number.min = spec.minimum; number.max = spec.maximum; number.step = spec.step; number.value = spec.default;
+  row.append(label, number);
+  if (SLIDERS.has(spec.key)) {
+    const slider = document.createElement("input");
+    slider.type = "range"; slider.min = spec.minimum; slider.max = spec.key === "n_bees" ? 500 : spec.maximum;
+    slider.step = spec.step; slider.value = spec.default;
+    slider.addEventListener("input", () => { number.value = slider.value; if (onChange) onChange(); });
+    number.addEventListener("input", () => { slider.value = number.value; });
+    number.slider = slider;
+    row.append(slider);
+  }
+  parent.append(row);
+  return number;
+}
+
+function buildCommonForms() {
+  for (const spec of app.meta.common) {
+    const main = SLIDERS.has(spec.key);
+    addNumberRow($(main ? "common-main" : "common-adv"), spec);
+  }
+  $("preset").innerHTML = app.meta.presets.map((p) => `<option value="${p}">${p}</option>`).join("");
+  $("preset").value = "evenly spaced";
+}
+
+function setCommon(values) {
+  for (const [key, value] of Object.entries(values)) {
+    const input = $("c_" + key);
+    if (!input) continue;
+    input.value = value;
+    if (input.slider) input.slider.value = value;
+  }
+}
+
+function readCommon() {
+  const values = {};
+  for (const spec of app.meta.common) values[spec.key] = $("c_" + spec.key).value;
+  return values;
+}
+
+function algoByKey(key) { return app.meta.algorithms.find((a) => a.key === key); }
+
+function buildAlgoSelect(index) {
+  const host = $(index === 0 ? "algo-a" : "algo-b");
+  const groups = { goc: "Thuật toán gốc", cai_tien: "Phương pháp cải tiến của bạn", tham_khao: "Tham khảo" };
+  let html = `<div class="hint"><b>${index === 0 ? "Bảng trái" : "Bảng phải"}</b></div><select id="algo_${index}">`;
+  for (const [group, title] of Object.entries(groups)) {
+    html += `<optgroup label="${title}">`;
+    for (const a of app.meta.algorithms.filter((x) => x.group === group)) html += `<option value="${a.key}">${a.label}</option>`;
+    html += "</optgroup>";
+  }
+  html += `</select><div class="hint" id="desc_${index}"></div><div id="params_${index}"></div>`;
+  host.innerHTML = html;
+  $("algo_" + index).addEventListener("change", () => renderAlgoParams(index));
+}
+
+function renderAlgoParams(index, preset) {
+  const key = $("algo_" + index).value;
+  app.algoKeys[index] = key;
+  const algo = algoByKey(key);
+  $("desc_" + index).textContent = algo.description + (algo.uses_beta ? "" : " (beta bị bỏ qua)");
+  const host = $("params_" + index);
+  host.innerHTML = "";
+  app.algoParams[index] = {};
+  for (const spec of algo.params) {
+    const row = document.createElement("div");
+    row.className = "row";
+    const label = document.createElement("label");
+    label.textContent = spec.label;
+    const input = document.createElement("input");
+    input.type = "number"; input.min = spec.minimum; input.max = spec.maximum; input.step = spec.step;
+    input.value = preset && preset[spec.key] !== undefined ? preset[spec.key] : spec.default;
+    input.addEventListener("input", () => { app.algoParams[index][spec.key] = input.value; });
+    app.algoParams[index][spec.key] = input.value;
+    row.append(label, input);
+    host.append(row);
+  }
+}
+
+function updateCompareVisibility() {
+  $("algo-b").style.display = $("compare").checked ? "block" : "none";
+}
+
+function applyScenario(index) {
+  const scenario = SCENARIOS[index];
+  setCommon(scenario.common);
+  $("preset").value = scenario.preset;
+  scenario.panels.forEach((panel, i) => { $("algo_" + i).value = panel.algorithm; renderAlgoParams(i, panel.params); });
+  $("compare").checked = true;
+  updateCompareVisibility();
+}
+
+/* ---------- simulation control ---------- */
+function panelPayload() {
+  const count = $("compare").checked ? 2 : 1;
+  return Array.from({ length: count }, (_, i) => ({ algorithm: app.algoKeys[i], params: app.algoParams[i] }));
+}
+
+async function applyConfig() {
+  stop();
+  showError("");
+  try {
+    const state = await api("/api/reset", { common: readCommon(), preset: $("preset").value, panels: panelPayload() });
+    app.infos = state.panels.map((p) => ({ q_star: p.q_star, optimal: p.optimal, max_steps: p.max_steps, algorithm: p.algorithm }));
+    app.hist = state.panels.map((p) => [p.frame]);
+    app.cursor = 0;
+    buildPanels(state);
+    render(state);
+  } catch (error) { showError(error.message); }
+}
+
+async function move(path) {
+  if (app.busy || !app.infos.length) return false;
+  app.busy = true;
+  try {
+    const state = await api(path, {});
+    state.panels.forEach((p, i) => { app.hist[i][p.frame.step] = p.frame; });
+    app.cursor = state.panels[0].frame.step;
+    render(state);
+    return !state.panels[0].finished;
+  } catch (error) { showError(error.message); stop(); return false; }
+  finally { app.busy = false; }
+}
+
+function stop() {
+  app.running = false;
+  clearTimeout(app.timer);
+  $("run").textContent = "▶ Chạy";
+}
+
+function loop() {
+  if (!app.running) return;
+  const wait = Math.max(50, Number($("interval").value) || 500);
+  app.timer = setTimeout(async () => {
+    const more = await move("/api/forward");
+    if (app.running && more) loop(); else stop();
+  }, wait);
+}
+
+function toggleRun() {
+  if (app.running) { stop(); return; }
+  if (!app.infos.length) return;
+  app.running = true;
+  $("run").textContent = "⏸ Dừng";
+  loop();
+}
+
+/* ---------- drawing ---------- */
+function buildPanels() {
+  const host = $("panels");
+  host.innerHTML = "";
+  app.infos.forEach((info, i) => {
+    const algo = algoByKey(info.algorithm);
+    const div = document.createElement("div");
+    div.className = "card panel";
+    div.innerHTML = `<h3>${algo.label}<span class="tag ${algo.group}">${{ goc: "gốc", cai_tien: "cải tiến", tham_khao: "tham khảo" }[algo.group]}</span></h3>
+      <canvas id="scene_${i}" data-w="640" data-h="520"></canvas>
+      <div class="stats" id="stats_${i}"></div>
+      <canvas id="chart_${i}" data-w="640" data-h="200"></canvas>`;
+    host.append(div);
+  });
+}
+
+/* Canvas sắc nét: kích thước thật = kích thước logic x tỉ lệ (màn hình + zoom), vẽ theo toạ độ logic. */
+function prepCanvas(canvas) {
+  const w = Number(canvas.dataset.w), h = Number(canvas.dataset.h);
+  const scale = Math.max(2, Math.ceil((window.devicePixelRatio || 1) * (w / canvas.clientWidth || 1)));
+  if (canvas.width !== w * scale) { canvas.width = w * scale; canvas.height = h * scale; }
+  canvas.style.aspectRatio = `${w} / ${h}`;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return [ctx, w, h];
+}
+
+function drawScene(canvas, info, frame) {
+  const [ctx, w, h] = prepCanvas(canvas);
+  const nests = info.q_star.length, cx = w / 2, cy = h / 2;
+  const nestR = Math.max(14, Math.min(30, 100 / Math.sqrt(nests) * 1.5));
+  const ringR = Math.min(w / 2 - nestR - 50, h / 2 - nestR - 44);
+  const spread = nestR * 0.85;
+  const nestPos = info.q_star.map((_, k) => {
+    const angle = (2 * Math.PI * k) / nests - Math.PI / 2;
+    return [cx + ringR * Math.cos(angle), cy + ringR * Math.sin(angle)];
+  });
+  ctx.lineWidth = 1; ctx.strokeStyle = "#e6ebf2";
+  nestPos.forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke(); });
+  nestPos.forEach(([x, y], k) => {
+    ctx.beginPath(); ctx.arc(x, y, nestR, 0, 2 * Math.PI);
+    ctx.fillStyle = "#f3efe2"; ctx.fill();
+    ctx.lineWidth = k === info.optimal ? 3.5 : 1.2;
+    ctx.strokeStyle = k === info.optimal ? "#E0B000" : "#a9b4c4"; ctx.stroke();
+  });
+  ctx.font = "13px system-ui, sans-serif"; ctx.textAlign = "center";
+  nestPos.forEach(([x, y], k) => {
+    const below = y > cy ? 1 : -1;
+    const ty = y + below * (nestR + 12);
+    ctx.fillStyle = "#1d2733";
+    ctx.fillText(`#${k + 1}  q=${info.q_star[k].toFixed(2)}`, x, ty);
+    ctx.fillStyle = "#55657a";
+    ctx.fillText(`${frame.nest_counts[k]} ong · π̄=${(frame.mean_policy[k] * 100).toFixed(0)}%`, x, ty + below * 14);
+  });
+  ctx.beginPath(); ctx.arc(cx, cy, 20, 0, 2 * Math.PI); ctx.fillStyle = "#fff6d6"; ctx.fill();
+  ctx.strokeStyle = "#E0B000"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = "#6b5a14"; ctx.font = "10px system-ui, sans-serif"; ctx.fillText("đàn", cx, cy + 3);
+  const bees = frame.arms.length;
+  const maxR = Math.min(spread, 6 + 1.6 * Math.sqrt(bees));
+  for (let b = 0; b < bees; b++) {
+    const arm = frame.arms[b];
+    const angle = b * 2.399963;
+    const radius = maxR * Math.sqrt(((b * 37) % 101) / 101);
+    const [bx, by] = arm >= 0 ? nestPos[arm] : [cx, cy];
+    const rad = arm >= 0 ? radius : Math.min(16, radius);
+    ctx.beginPath();
+    ctx.arc(bx + rad * Math.cos(angle), by + rad * Math.sin(angle), bees > 300 ? 2 : 3, 0, 2 * Math.PI);
+    ctx.fillStyle = COLORS[frame.states[b]]; ctx.fill();
+  }
+}
+
+function drawChart(canvas, frames, cursor, maxSteps) {
+  const [ctx, w, h] = prepCanvas(canvas);
+  const left = 38, right = 8, top = 10, bottom = 22;
+  const xMax = Math.max(50, cursor);
+  const X = (t) => left + ((w - left - right) * t) / xMax;
+  const Y = (v) => top + (h - top - bottom) * (1 - v);
+  ctx.font = "10px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.lineWidth = 1;
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+    ctx.strokeStyle = "#e6ebf2"; ctx.beginPath(); ctx.moveTo(left, Y(v)); ctx.lineTo(w - right, Y(v)); ctx.stroke();
+    ctx.fillStyle = "#55657a"; ctx.fillText(v.toFixed(2), left - 4, Y(v) + 3);
+  }
+  ctx.textAlign = "center";
+  ctx.fillText("0", X(0), h - 6); ctx.fillText(String(xMax), X(xMax), h - 6);
+  ctx.setLineDash([4, 3]); ctx.strokeStyle = "#8E9AAF";
+  ctx.beginPath(); ctx.moveTo(left, Y(0.9)); ctx.lineTo(w - right, Y(0.9)); ctx.stroke(); ctx.setLineDash([]);
+  const series = [["p_opt", "#2E75B6"], ["f_ok", "#2A9D8F"], ["f_lock", "#C0392B"]];
+  for (const [key, color] of series) {
+    ctx.strokeStyle = color; ctx.lineWidth = 1.8; ctx.beginPath();
+    let started = false;
+    for (let t = 0; t <= cursor; t++) {
+      const f = frames[t]; if (!f) continue;
+      if (!started) { ctx.moveTo(X(t), Y(f[key])); started = true; } else ctx.lineTo(X(t), Y(f[key]));
+    }
+    ctx.stroke();
+  }
+  const frame = frames[cursor];
+  if (frame && frame.t90 !== null && frame.t90 <= cursor) {
+    ctx.strokeStyle = "#E09F3E"; ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.moveTo(X(frame.t90), top); ctx.lineTo(X(frame.t90), h - bottom); ctx.stroke(); ctx.setLineDash([]);
+  }
+  ctx.textAlign = "left"; let lx = left + 6;
+  for (const [key, color] of series) { ctx.fillStyle = color; ctx.fillText({ p_opt: "p tối ưu", f_ok: "F_ok", f_lock: "F_lock" }[key], lx, top + 10); lx += 62; }
+}
+
+function render(state) {
+  $("stepLabel").textContent = `Bước ${app.cursor} / ${app.infos[0].max_steps}`;
+  $("prev").disabled = !state.panels[0].can_go_back;
+  $("next").disabled = state.panels[0].finished;
+  state.panels.forEach((_, i) => {
+    const info = app.infos[i], frames = app.hist[i];
+    const frame = frames[app.cursor];
+    drawScene($("scene_" + i), info, frame);
+    drawChart($("chart_" + i), frames, app.cursor, info.max_steps);
+    $("stats_" + i).innerHTML =
+      `<span>p tối ưu <b>${frame.p_opt.toFixed(3)}</b></span><span>F_ok <b>${frame.f_ok.toFixed(3)}</b></span><span>F_lock <b>${frame.f_lock.toFixed(3)}</b></span>` +
+      `<span>F_undec <b>${frame.f_undec.toFixed(3)}</b></span><span>reward TB <b>${frame.mean_reward.toFixed(3)}</b></span>` +
+      `<span>t90 <b>${frame.t90 === null ? "chưa đạt" : frame.t90}</b></span>`;
+  });
+}
+
+/* ---------- start-up ---------- */
+document.addEventListener("keydown", (event) => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) return;
+  if (event.code === "Space") { event.preventDefault(); toggleRun(); }
+  else if (event.code === "ArrowRight") { stop(); move("/api/forward"); }
+  else if (event.code === "ArrowLeft") { stop(); move("/api/back"); }
+});
+
+async function init() {
+  try {
+    app.meta = await api("/api/meta");
+    buildCommonForms();
+    buildAlgoSelect(0); buildAlgoSelect(1);
+    $("scenario").innerHTML = SCENARIOS.map((s, i) => `<option value="${i}">${s.name}</option>`).join("");
+    $("scenario").addEventListener("change", () => { applyScenario(Number($("scenario").value)); applyConfig(); });
+    $("compare").addEventListener("change", updateCompareVisibility);
+    $("apply").addEventListener("click", applyConfig);
+    $("run").addEventListener("click", toggleRun);
+    $("next").addEventListener("click", () => { stop(); move("/api/forward"); });
+    $("prev").addEventListener("click", () => { stop(); move("/api/back"); });
+    applyScenario(0);
+    await applyConfig();
+    // Tùy chọn: ?steps=N&back=M nhảy sẵn N bước rồi lùi M bước (để chụp màn hình/chia sẻ).
+    const query = new URLSearchParams(location.search);
+    for (let i = 0; i < Number(query.get("steps") || 0); i++) await move("/api/forward");
+    for (let i = 0; i < Number(query.get("back") || 0); i++) await move("/api/back");
+  } catch (error) { showError("Không tải được cấu hình: " + error.message); }
+}
+init();
+</script>
+</body>
+</html>

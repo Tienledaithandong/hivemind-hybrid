@@ -1,0 +1,211 @@
+exp_id: e4_hu
+description: Hu1 (exp-decay beta) and Hu2 (eps floor) on the pre-registered matrix, hyper-parameters
+  tuned on seeds >= 10000 (docs/04e2). Baselines are the identical cells of e3_success_signal.
+base:
+  env:
+    name: linear
+    preset: evenly spaced
+    n_action: 10
+    gap: 0.1
+  population:
+    runs: 200
+    size: 200
+  rl:
+    name: cl
+    alpha: 0.1
+  coupling:
+    name: success
+    beta: 0.05
+    partners: complete
+  train:
+    steps: null
+    horizon_c: 150
+    log_every: 100
+  seed: 0
+cases:
+- name: hu1_near zero_alpha0.1
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.4
+    coupling.schedule: exp_decay
+    coupling.schedule_params:
+      tau_frac: 0.5
+- name: base_near zero_alpha0.1_beta0.4
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.4
+- name: hu1_evenly spaced_alpha0.1
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.4
+    coupling.schedule: exp_decay
+    coupling.schedule_params:
+      tau_frac: 0.5
+- name: base_evenly spaced_alpha0.1_beta0.4
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.4
+- name: hu1_near one_alpha0.1
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.4
+    coupling.schedule: exp_decay
+    coupling.schedule_params:
+      tau_frac: 0.5
+- name: base_near one_alpha0.1_beta0.4
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.4
+- name: hu1_near zero_alpha0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.4
+    coupling.schedule: exp_decay
+    coupling.schedule_params:
+      tau_frac: 0.5
+- name: base_near zero_alpha0.05_beta0.4
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.4
+- name: hu1_evenly spaced_alpha0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    coupling.schedule: exp_decay
+    coupling.schedule_params:
+      tau_frac: 0.5
+- name: base_evenly spaced_alpha0.05_beta0.4
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.4
+- name: hu1_near one_alpha0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.4
+    coupling.schedule: exp_decay
+    coupling.schedule_params:
+      tau_frac: 0.5
+- name: base_near one_alpha0.05_beta0.4
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.4
+- name: hu2_near zero_alpha0.1_beta0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_evenly spaced_alpha0.1_beta0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_near one_alpha0.1_beta0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_near zero_alpha0.1_beta0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_evenly spaced_alpha0.1_beta0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_near one_alpha0.1_beta0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_near zero_alpha0.05_beta0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_evenly spaced_alpha0.05_beta0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_near one_alpha0.05_beta0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_near zero_alpha0.05_beta0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_evenly spaced_alpha0.05_beta0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001
+- name: hu2_near one_alpha0.05_beta0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.05
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.0001

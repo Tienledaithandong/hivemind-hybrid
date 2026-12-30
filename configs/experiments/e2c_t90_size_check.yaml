@@ -1,0 +1,20 @@
+exp_id: e2c_t90_size_check
+description: >
+  EXPLORATORY, outside the pre-registered plan. e2a uses size = 20 agents per
+  run, e2b uses N = 200. t90 is the first crossing of the agent-mean p_opt, so
+  it may depend on the number of agents averaged. This re-runs a few e2a cells
+  with size = 200 to measure that bias (compare t90 with the e2a cells).
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200, kind: batch, batch: 1}
+  rl: {name: cl, alpha: 0.2}
+  coupling: {name: none, beta: 0.0, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 200}
+  seed: 0
+
+cases:
+  - {name: a0.2_B4,   set: {population.batch: 4}}
+  - {name: a0.2_B16,  set: {population.batch: 16}}
+  - {name: a0.2_B64,  set: {population.batch: 64}}
+  - {name: a0.1_B16,  set: {rl.alpha: 0.1, population.batch: 16}}

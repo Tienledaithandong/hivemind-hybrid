@@ -1,0 +1,20 @@
+exp_id: e3b_low_beta
+description: >
+  EXPLORATORY, outside the pre-registered E3 plan (docs/04d). The main E3 grid
+  has F_lock = 0 in almost every cell (floor effect), so the F_lock part of the
+  TOST is uninformative. Here beta is lowered so that F_lock is non-zero and the
+  equivalence test has power. Same rules, environments, seed, margins; alpha
+  = 0.1 only.
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.01, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 100}
+  seed: 0
+
+grid:
+  coupling.name: [success, neutral_matched, anti]
+  env.preset: [near zero, evenly spaced, near one]
+  coupling.beta: [0.005, 0.01, 0.02]

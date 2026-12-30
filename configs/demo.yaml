@@ -1,0 +1,16 @@
+exp_id: demo
+description: >
+  Small demo for the report: pure Cross Learning (beta = 0) versus CL with
+  imitation (beta = 0.05) on the 10-arm "evenly spaced" bandit.
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 50, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.0, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 50}
+  seed: 0
+
+cases:
+  - {name: cl_pure_a0.1, set: {}}
+  - {name: cl_imitation_a0.1_b0.05, set: {coupling.beta: 0.05}}

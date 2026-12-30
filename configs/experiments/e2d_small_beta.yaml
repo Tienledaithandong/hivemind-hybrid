@@ -1,0 +1,51 @@
+exp_id: e2d_small_beta
+description: >
+  E2d (EXPLORATORY, outside docs/03_experiment_plan.md; probes the regime in
+  which E2 was saturated). Coupled populations (N = 200, imitation of success,
+  complete graph) at small beta, where F_lock is still above 0:
+  alpha in {0.05, 0.1, 0.2} x beta in {0.0005, 0.001, 0.002, 0.005}. beta = 0.01
+  and beta = 0 are NOT recomputed: scripts/analyze_e2d.py reads them from
+  e2b_coupled_grid (same config, same hash). alpha = 0.02 is not probed (F_lock(B=1)
+  is only 0.114 there, little signal). B_eff is read from e2a_pcl_calibration
+  merged with e2d_calibration_fine.
+
+  PRE-REGISTERED DECISION RULE (fixed before running; analysis in
+  scripts/analyze_e2d.py, 5000-resample two-level bootstrap over runs):
+    H2(i)   rejected if any adjacent pair in beta (same alpha, beta = 0 and 0.01
+            included) has a significant decrease of B_eff (bootstrap P > 0.975).
+    H2(ii)  rejected if, for any pair of cells with exactly the same beta/alpha,
+            the log2 B_eff intervals are separated by more than 1 (min gap > 1).
+            Pairs with max gap <= 1 are 'consistent', others 'uninformative'.
+    H2(iii) rejected if any coupled cell has F_lock significantly below
+            P-CL(B = N = 200) (95% bootstrap CI of the difference < 0); and
+            B_eff point estimates must not exceed N.
+    Verdict 'SUPPORTED' (stronger than 'not rejected') requires: not rejected,
+    AND >= 8 of the 12 new cells have B_eff pinned (interp, not a bound), AND
+    >= 4 shared-ratio pairs are informative and all consistent.
+    Otherwise 'NOT REJECTED, not supported'.
+  Exploratory (labelled as such, no verdict): slope of log(B_eff - 1) against
+  log(beta/alpha) among pinned cells (theory B_eff - 1 ~ beta/alpha predicts
+  slope 1), and a collapse check interpolated across alpha.
+  Evaluation seed 0, gap 0.1, evenly spaced arms, tau = alpha * t = 150.
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.0, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 200}
+  seed: 0
+
+cases:
+  - {name: a0.05_b0.0005, set: {rl.alpha: 0.05, coupling.beta: 0.0005}}
+  - {name: a0.05_b0.001, set: {rl.alpha: 0.05, coupling.beta: 0.001}}
+  - {name: a0.05_b0.002, set: {rl.alpha: 0.05, coupling.beta: 0.002}}
+  - {name: a0.05_b0.005, set: {rl.alpha: 0.05, coupling.beta: 0.005}}
+  - {name: a0.1_b0.0005, set: {rl.alpha: 0.1, coupling.beta: 0.0005}}
+  - {name: a0.1_b0.001, set: {rl.alpha: 0.1, coupling.beta: 0.001}}
+  - {name: a0.1_b0.002, set: {rl.alpha: 0.1, coupling.beta: 0.002}}
+  - {name: a0.1_b0.005, set: {rl.alpha: 0.1, coupling.beta: 0.005}}
+  - {name: a0.2_b0.0005, set: {rl.alpha: 0.2, coupling.beta: 0.0005}}
+  - {name: a0.2_b0.001, set: {rl.alpha: 0.2, coupling.beta: 0.001}}
+  - {name: a0.2_b0.002, set: {rl.alpha: 0.2, coupling.beta: 0.002}}
+  - {name: a0.2_b0.005, set: {rl.alpha: 0.2, coupling.beta: 0.005}}

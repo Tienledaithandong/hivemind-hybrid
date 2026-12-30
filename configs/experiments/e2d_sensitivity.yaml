@@ -1,0 +1,56 @@
+exp_id: e2d_sensitivity
+description: >
+  E2d sensitivity (EXPLORATORY; the plan, section 4, lists theta in {0.9, 0.95}
+  and N in {50, 1000} for E2 at one alpha). alpha = 0.1 only. theta cells
+  contain their own P-CL calibration (theta changes the F_lock definition) and
+  coupled cells at beta in {0.001, 0.002, 0.005, 0.01}. N cells reuse the
+  e2a/e2d calibration (independent agents, so N does not change it) and are read
+  at theta = 0.98.
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.0, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 200}
+  seed: 0
+
+cases:
+  - {name: th0.9_cal_B1, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 1}}
+  - {name: th0.9_cal_B2, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 2}}
+  - {name: th0.9_cal_B3, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 3}}
+  - {name: th0.9_cal_B4, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 4}}
+  - {name: th0.9_cal_B5, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 5}}
+  - {name: th0.9_cal_B6, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 6}}
+  - {name: th0.9_cal_B8, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 8}}
+  - {name: th0.9_cal_B10, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 10}}
+  - {name: th0.9_cal_B12, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 12}}
+  - {name: th0.9_cal_B16, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 16}}
+  - {name: th0.9_cal_B32, set: {theta: 0.9, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 32}}
+  - {name: th0.9_b0.001, set: {theta: 0.9, coupling.beta: 0.001}}
+  - {name: th0.9_b0.002, set: {theta: 0.9, coupling.beta: 0.002}}
+  - {name: th0.9_b0.005, set: {theta: 0.9, coupling.beta: 0.005}}
+  - {name: th0.9_b0.01, set: {theta: 0.9, coupling.beta: 0.01}}
+  - {name: th0.95_cal_B1, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 1}}
+  - {name: th0.95_cal_B2, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 2}}
+  - {name: th0.95_cal_B3, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 3}}
+  - {name: th0.95_cal_B4, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 4}}
+  - {name: th0.95_cal_B5, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 5}}
+  - {name: th0.95_cal_B6, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 6}}
+  - {name: th0.95_cal_B8, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 8}}
+  - {name: th0.95_cal_B10, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 10}}
+  - {name: th0.95_cal_B12, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 12}}
+  - {name: th0.95_cal_B16, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 16}}
+  - {name: th0.95_cal_B32, set: {theta: 0.95, coupling.name: none, coupling.beta: 0.0, population.kind: batch, population.size: 20, population.batch: 32}}
+  - {name: th0.95_b0.001, set: {theta: 0.95, coupling.beta: 0.001}}
+  - {name: th0.95_b0.002, set: {theta: 0.95, coupling.beta: 0.002}}
+  - {name: th0.95_b0.005, set: {theta: 0.95, coupling.beta: 0.005}}
+  - {name: th0.95_b0.01, set: {theta: 0.95, coupling.beta: 0.01}}
+  - {name: N50_b0.001, set: {population.size: 50, coupling.beta: 0.001}}
+  - {name: N50_b0.002, set: {population.size: 50, coupling.beta: 0.002}}
+  - {name: N50_b0.005, set: {population.size: 50, coupling.beta: 0.005}}
+  - {name: N50_b0.01, set: {population.size: 50, coupling.beta: 0.01}}
+  - {name: N1000_b0.001, set: {population.size: 1000, coupling.beta: 0.001}}
+  - {name: N1000_b0.002, set: {population.size: 1000, coupling.beta: 0.002}}
+  - {name: N1000_b0.005, set: {population.size: 1000, coupling.beta: 0.005}}
+  - {name: N1000_b0.01, set: {population.size: 1000, coupling.beta: 0.01}}

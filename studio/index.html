@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HiveMind Hybrid · Mô phỏng đàn ong</title>
+    <meta
+      name="description"
+      content="Quan sát đàn ong tự học và bắt chước, so sánh 7 thuật toán và xem kết quả từ 71.300 lần chạy mô phỏng."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="meadow.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell head">
+        <a class="brand" href="#mo-phong">
+          <img src="mark.svg" width="40" height="40" alt="" />
+          HiveMind
+        </a>
+        <nav>
+          <a href="#mo-phong" class="current" id="navSim">
+            <i data-icon="hex"></i>
+            Mô phỏng
+          </a>
+          <a id="navReport" href="#ket-qua">
+            <i data-icon="chart"></i>
+            Đối chiếu kết quả
+          </a>
+        </nav>
+        <div class="right">
+          <button class="textbtn" id="help">
+            <i data-icon="help"></i>
+            <span>Hướng dẫn</span>
+          </button>
+          <a
+            class="iconbtn"
+            id="git"
+            title="Mã nguồn trên GitHub"
+            aria-label="Mã nguồn trên GitHub"
+            href="https://github.com/Roy-pham-102/DATH_HiveMindHybrid"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i data-icon="git"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <section id="simulation">
+        <div class="intro">
+          <div>
+            <h1>Mô phỏng đàn ong</h1>
+            <p id="description">Quan sát cách mỗi con ong chọn hoa và học từ những con khác.</p>
+          </div>
+          <div class="actions">
+            <button class="outline" id="compare" aria-pressed="false">
+              <i data-icon="split"></i>
+              <span>So sánh</span>
+            </button>
+            <button class="outline" id="csv">
+              <i data-icon="download"></i>
+              Xuất CSV
+            </button>
+          </div>
+        </div>
+        <div class="workspace">
+          <section class="card board" id="board" aria-label="Khu vực mô phỏng">
+            <div class="toolbar">
+              <div class="seg" role="group" aria-label="Cách hiển thị">
+                <button id="garden" aria-pressed="true">
+                  <i data-icon="flower"></i>
+                  Vườn hoa
+                </button>
+                <button id="distribution" aria-pressed="false">
+                  <i data-icon="bars"></i>
+                  Phân bố
+                </button>
+              </div>
+              <span class="hint">
+                <i data-icon="star"></i>
+                Khóm tốt nhất
+              </span>
+              <button id="expand" class="iconbtn" title="Toàn màn hình" aria-label="Toàn màn hình">
+                <i data-icon="expand"></i>
+              </button>
+            </div>
+            <div class="plots" id="plots"><div class="loading">Đang chuẩn bị khu vườn…</div></div>
+            <div class="playbar">
+              <button class="play" aria-label="Phát" title="Phát (phím cách)" id="play">
+                <i data-icon="play"></i>
+              </button>
+              <button class="iconbtn" id="prev" title="Lùi một lượt" aria-label="Lùi một lượt">
+                <i data-icon="prev"></i>
+              </button>
+              <button class="iconbtn" id="next" title="Tiến một lượt" aria-label="Tiến một lượt">
+                <i data-icon="next"></i>
+              </button>
+              <button class="iconbtn" id="restart" title="Về lượt đầu" aria-label="Về lượt đầu">
+                <i data-icon="reset"></i>
+              </button>
+              <div class="timeline">
+                <input type="range" id="seek" aria-label="Chọn lượt" value="0" min="0" max="1500" />
+              </div>
+              <span class="counter">
+                Lượt
+                <b id="time">0</b>
+                <span id="duration">/ 1.500</span>
+              </span>
+              <select id="speed" aria-label="Tốc độ phát" title="Tốc độ phát">
+                <option value=".25">0,25×</option>
+                <option value=".5">0,5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="5">5×</option>
+                <option value="10">10×</option>
+                <option value="25">25×</option>
+              </select>
+            </div>
+          </section>
+          <aside class="card settings" id="settings">
+            <div class="titlebar">
+              <h2>
+                <i data-icon="tune"></i>
+                Cấu hình
+              </h2>
+              <button id="reset" class="textbtn" title="Dùng lại cấu hình mặc định">
+                Mặc định
+              </button>
+            </div>
+            <form id="controls">
+              <div id="algos"></div>
+              <div class="pair">
+                <label>
+                  Số ong
+                  <input id="n_bees" type="number" min="2" max="200" required value="60" />
+                </label>
+                <label>
+                  Số khóm hoa
+                  <input id="n_nests" type="number" min="2" max="12" required value="10" />
+                </label>
+              </div>
+              <div id="sliders"></div>
+              <details id="advanced">
+                <summary>
+                  Tham số nâng cao
+                  <i data-icon="down"></i>
+                </summary>
+                <div class="stack">
+                  <label>
+                    Miền phần thưởng
+                    <select id="preset">
+                      <option value="near zero">Thấp (0,1 – 0,4)</option>
+                      <option value="evenly spaced" selected>Trung bình (0,4 – 0,7)</option>
+                      <option value="near one">Cao (0,6 – 0,9)</option>
+                    </select>
+                  </label>
+                  <div class="pair">
+                    <label>
+                      Số lượt
+                      <input
+                        type="number"
+                        required
+                        min="10"
+                        max="3000"
+                        id="max_steps"
+                        value="1500"
+                      />
+                    </label>
+                    <label>
+                      Hạt giống
+                      <input type="number" required min="0" max="1000000" id="seed" value="0" />
+                    </label>
+                  </div>
+                  <label>
+                    Ngưỡng quyết định θ
+                    <input
+                      type="number"
+                      min=".51"
+                      max=".999"
+                      step=".001"
+                      required
+                      id="theta"
+                      value=".98"
+                    />
+                  </label>
+                  <div class="stack" id="parameters"></div>
+                </div>
+              </details>
+              <div id="formError" role="alert" hidden></div>
+              <button type="submit" class="primary" id="apply">
+                <i data-icon="run"></i>
+                <span>Áp dụng cấu hình</span>
+              </button>
+            </form>
+          </aside>
+        </div>
+        <div class="lower">
+          <section class="card stats">
+            <div class="titlebar">
+              <h2>Xác suất chọn khóm tốt nhất</h2>
+              <span class="tag" id="nrun">Một lần chạy</span>
+            </div>
+            <div class="legend" id="chartLegend"></div>
+            <div class="chart" id="chart"></div>
+            <div class="footnote" id="first"></div>
+          </section>
+          <section class="card stats">
+            <div class="titlebar">
+              <h2>Trạng thái đàn ong</h2>
+              <button id="explain" class="iconbtn" aria-label="Giải thích cách phân loại">
+                <i data-icon="info"></i>
+              </button>
+            </div>
+            <div id="states"></div>
+          </section>
+        </div>
+      </section>
+      <section id="report" hidden>
+        <div class="intro">
+          <div>
+            <h1>Đối chiếu kết quả</h1>
+            <p>
+              Đối chiếu từng lần chạy trên CPU với bảng số liệu của báo cáo và mã nguồn tại phiên
+              bản
+              <a
+                href="https://github.com/Roy-pham-102/DATH_HiveMindHybrid/tree/bc193857ab2351643b93204769d6d72bee35e394/results"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                bc19385
+              </a>
+              .
+            </p>
+          </div>
+          <button class="outline" id="exportReports">
+            <i data-icon="download"></i>
+            Xuất CSV
+          </button>
+        </div>
+        <div id="summary" class="card"></div>
+        <section id="audit" class="card" aria-live="polite" aria-label="Tiến độ kiểm tra"></section>
+        <section id="study" class="card" hidden>
+          <div class="titlebar">
+            <h2>Xác suất chọn khóm tốt nhất</h2>
+            <span class="tag">Hình 5.4</span>
+          </div>
+          <p class="muted">
+            Trung bình 200 lần chạy với 200 ong, 10 khóm hoa và α = 0,1. Kéo thanh bên dưới để so
+            sánh ba mức bắt chước ở cùng một lượt.
+          </p>
+          <div class="trend-grid">
+            <div>
+              <div id="means" class="chart"></div>
+              <input
+                type="range"
+                id="inspect"
+                aria-label="Chọn mốc trong thí nghiệm"
+                min="0"
+                max="500"
+                value="500"
+              />
+            </div>
+            <div id="snap"></div>
+          </div>
+        </section>
+        <section class="card tablecard">
+          <div class="tablebar">
+            <h2>Thí nghiệm</h2>
+            <select id="exp" aria-label="Nhóm thí nghiệm">
+              <option value="">Tất cả nhóm</option>
+            </select>
+            <select id="runfilter" aria-label="Trạng thái">
+              <option value="new">Đã chạy lại</option>
+              <option value="recent">Đợt 2 · 287 dòng</option>
+              <option value="first">Đợt 1 · 71 dòng</option>
+              <option value="mismatch">Có sai lệch</option>
+              <option value="pending">Chưa hoàn tất</option>
+              <option value="all">Tất cả kết quả</option>
+            </select>
+            <input id="search" aria-label="Tìm cấu hình" placeholder="Tìm theo tên hoặc mã…" />
+          </div>
+          <p class="muted" id="note"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cấu hình</th>
+                  <th>α</th>
+                  <th>β</th>
+                  <th>Chọn đúng</th>
+                  <th>Khóa sai</th>
+                  <th>Chưa quyết định</th>
+                  <th>t₉₀</th>
+                  <th>Đối chiếu</th>
+                </tr>
+              </thead>
+              <tbody id="tr"></tbody>
+            </table>
+          </div>
+          <div id="pages"></div>
+        </section>
+      </section>
+      <footer>
+        <span>HiveMind Hybrid</span>
+        <span id="mode">Mô phỏng bằng PyTorch · CPU</span>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="titlebar">
+        <h2 id="dialogTitle"></h2>
+        <button class="iconbtn" id="close" aria-label="Đóng"><i data-icon="close"></i></button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>

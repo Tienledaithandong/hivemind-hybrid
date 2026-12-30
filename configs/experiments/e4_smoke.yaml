@@ -1,0 +1,26 @@
+exp_id: e4_smoke
+description: >
+  Smoke test of the four E4 ideas (R=20, N=50, 300 steps). Only checks that every
+  rule runs end to end and logs; the numbers are NOT results.
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 20, size: 50}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.2, partners: complete}
+  train: {steps: 300, horizon_c: null, log_every: 50}
+  seed: 0
+
+cases:
+  - {name: baseline, set: {}}
+  - {name: hu1_exp_decay,
+     set: {coupling.schedule: exp_decay, coupling.beta: 0.5,
+           coupling.schedule_params: {tau_frac: 0.2}}}
+  - {name: hu2_prob_floor,
+     set: {constraint: {name: prob_floor, params: {eps: 0.01}}}}
+  - {name: ac1_fermi_ema,
+     set: {coupling.name: fermi_ema, coupling.params: {eta: 0.05, s: 10.0}}}
+  - {name: ac2_mcl, set: {rl.name: mcl, rl.params: {eta_b: 0.01, cap: 5.0}}}
+  - {name: ac1_ac2,
+     set: {coupling.name: fermi_ema, coupling.params: {eta: 0.05, s: 10.0},
+           rl.name: mcl, rl.params: {eta_b: 0.01, cap: 5.0}}}

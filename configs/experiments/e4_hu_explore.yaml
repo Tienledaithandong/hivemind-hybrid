@@ -1,0 +1,428 @@
+exp_id: e4_hu
+description: 'EXPLORATORY, outside the plan: Hu2 with eps=1e-2 and relaxed theta=0.9 (eps=1e-2
+  caps p_opt at 0.91 < 0.98; baselines use the same theta=0.9; alpha=0.1 only) and Hu2 with
+  eps in {1e-5, 1e-6} in the small-beta set.'
+base:
+  env:
+    name: linear
+    preset: evenly spaced
+    n_action: 10
+    gap: 0.1
+  population:
+    runs: 200
+    size: 200
+  rl:
+    name: cl
+    alpha: 0.1
+  coupling:
+    name: success
+    beta: 0.05
+    partners: complete
+  train:
+    steps: null
+    horizon_c: 150
+    log_every: 100
+  seed: 0
+cases:
+- name: hu2x_near zero_alpha0.1_beta0.05
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    theta: 0.9
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near zero_alpha0.1_beta0.05_theta0.9
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    theta: 0.9
+- name: hu2x_evenly spaced_alpha0.1_beta0.05
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    theta: 0.9
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_evenly spaced_alpha0.1_beta0.05_theta0.9
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    theta: 0.9
+- name: hu2x_near one_alpha0.1_beta0.05
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    theta: 0.9
+    coupling.beta: 0.05
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near one_alpha0.1_beta0.05_theta0.9
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.05
+    theta: 0.9
+- name: hu2x_near zero_alpha0.1_beta0.2
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    theta: 0.9
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near zero_alpha0.1_beta0.2_theta0.9
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    theta: 0.9
+- name: hu2x_evenly spaced_alpha0.1_beta0.2
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    theta: 0.9
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_evenly spaced_alpha0.1_beta0.2_theta0.9
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    theta: 0.9
+- name: hu2x_near one_alpha0.1_beta0.2
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    theta: 0.9
+    coupling.beta: 0.2
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near one_alpha0.1_beta0.2_theta0.9
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.2
+    theta: 0.9
+- name: hu2x_near zero_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.0005
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near zero_alpha0.1_beta0.0005_h300_theta0.9
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.0005
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2x_evenly spaced_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.0005
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_evenly spaced_alpha0.1_beta0.0005_h300_theta0.9
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.0005
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2x_near one_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.0005
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near one_alpha0.1_beta0.0005_h300_theta0.9
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.0005
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2x_near zero_alpha0.1_beta0.001_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.001
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near zero_alpha0.1_beta0.001_h300_theta0.9
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.001
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2x_evenly spaced_alpha0.1_beta0.001_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.001
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_evenly spaced_alpha0.1_beta0.001_h300_theta0.9
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.001
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2x_near one_alpha0.1_beta0.001_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.001
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near one_alpha0.1_beta0.001_h300_theta0.9
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.001
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2x_near zero_alpha0.1_beta0.002_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.002
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near zero_alpha0.1_beta0.002_h300_theta0.9
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2x_evenly spaced_alpha0.1_beta0.002_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.002
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_evenly spaced_alpha0.1_beta0.002_h300_theta0.9
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2x_near one_alpha0.1_beta0.002_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    theta: 0.9
+    coupling.beta: 0.002
+    constraint:
+      name: prob_floor
+      params:
+        eps: 0.01
+- name: base_near one_alpha0.1_beta0.002_h300_theta0.9
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    train.horizon_c: 300.0
+    theta: 0.9
+- name: hu2s_near zero_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.0005
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-06
+- name: base_near zero_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.0005
+    train.horizon_c: 300.0
+- name: hu2s_evenly spaced_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.0005
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-06
+- name: base_evenly spaced_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.0005
+    train.horizon_c: 300.0
+- name: hu2s_near one_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.0005
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-05
+- name: base_near one_alpha0.1_beta0.0005_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.0005
+    train.horizon_c: 300.0
+- name: hu2s_near zero_alpha0.1_beta0.001_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.001
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-06
+- name: base_near zero_alpha0.1_beta0.001_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.001
+    train.horizon_c: 300.0
+- name: hu2s_evenly spaced_alpha0.1_beta0.001_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.001
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-06
+- name: base_evenly spaced_alpha0.1_beta0.001_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.001
+    train.horizon_c: 300.0
+- name: hu2s_near one_alpha0.1_beta0.001_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.001
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-06
+- name: base_near one_alpha0.1_beta0.001_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.001
+    train.horizon_c: 300.0
+- name: hu2s_near zero_alpha0.1_beta0.002_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.002
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-06
+- name: base_near zero_alpha0.1_beta0.002_h300
+  set:
+    env.preset: near zero
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    train.horizon_c: 300.0
+- name: hu2s_evenly spaced_alpha0.1_beta0.002_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.002
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-06
+- name: base_evenly spaced_alpha0.1_beta0.002_h300
+  set:
+    env.preset: evenly spaced
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    train.horizon_c: 300.0
+- name: hu2s_near one_alpha0.1_beta0.002_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    train.horizon_c: 300.0
+    coupling.beta: 0.002
+    constraint:
+      name: prob_floor
+      params:
+        eps: 1.0e-06
+- name: base_near one_alpha0.1_beta0.002_h300
+  set:
+    env.preset: near one
+    rl.alpha: 0.1
+    coupling.beta: 0.002
+    train.horizon_c: 300.0

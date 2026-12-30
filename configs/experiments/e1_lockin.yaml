@@ -1,0 +1,37 @@
+exp_id: e1_lockin
+description: >
+  H1 (docs/03_experiment_plan.md, E1): the lock-in of pure Cross Learning
+  (beta = 0) grows with the learning rate alpha and with reward noise.
+  Grid: alpha x gap, where `gap` is the half-width of the reward noise
+  U(q* - gap, q* + gap); arm spacing stays 0.033 (q* in [0.4, 0.7]).
+  Every run lasts T = ceil(150 / alpha) steps, i.e. the same learning time
+  tau = alpha * t = 150, so differences come from alpha and noise, not from
+  run length.
+  Report F_lock with bootstrap CI plus a Clopper-Pearson bound for cells near
+  0; do NOT report t90 here (it is censored when lock-in is high).
+  Evaluate with seed 0 (tuning seeds are >= 10000).
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.0, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 50}
+  seed: 0
+
+# 4 x 3 = 12 cells; names look like alpha0.02_gap0.05.
+grid:
+  rl.alpha: [0.02, 0.05, 0.1, 0.2]
+  env.gap: [0.05, 0.1, 0.2]
+
+# Pre-registered decision rule for H1.
+# Fit logit(F_lock) ~ a + b*alpha + c*gap on the 12 cells (binomial, n = 200 x
+# 200 agents per cell, clustered by run). H1 is rejected if the 95% CI of b
+# contains 0 or F_lock is not monotone in alpha within every gap level.
+reference:
+  hypothesis: H1
+  primary_metric: f_lock
+  factors: [rl.alpha, env.gap]
+  reject_if:
+    - {term: alpha, condition: ci_contains_zero}
+    - {term: alpha, condition: not_monotone_within_gap}

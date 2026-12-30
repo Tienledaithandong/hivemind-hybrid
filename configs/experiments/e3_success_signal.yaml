@@ -1,0 +1,30 @@
+exp_id: e3_success_signal
+description: >
+  H3 (docs/03_experiment_plan.md, E3): the "success" signal in imitation does
+  not contribute. Only the copy probability changes: `success` (p = partner
+  reward), `neutral_matched` (p = population-mean reward of the step, no
+  dependence on the partner), `anti` (p = 1 - partner reward). Three
+  environments (near zero r~0.25, evenly spaced 0.55, near one 0.75) x reduced
+  grid alpha {0.05, 0.1} x beta {0.05, 0.2}. Same seed 0 for every rule, so
+  runs are paired by common random numbers.
+  Pre-registered equivalence margins (TOST): |dF_lock| < 0.05 and
+  |dlog t90| < 0.15; Holm correction across the family. H3 is rejected if
+  success differs from neutral_matched beyond a margin in ANY environment.
+  Horizon tau = alpha * T = 150 (T = ceil(150 / alpha)); if t90 is censored in
+  many runs a longer horizon is used and documented (docs/04d).
+
+base:
+  env: {name: linear, preset: evenly spaced, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.05, partners: complete}
+  train: {steps: null, horizon_c: 150, log_every: 100}
+  seed: 0
+
+# 3 x 3 x 2 x 2 = 36 cells; names look like
+# name_success_preset_near zero_alpha0.05_beta0.05 (keys are leaf names).
+grid:
+  coupling.name: [success, neutral_matched, anti]
+  env.preset: [near zero, evenly spaced, near one]
+  rl.alpha: [0.05, 0.1]
+  coupling.beta: [0.05, 0.2]

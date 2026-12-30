@@ -1,0 +1,18 @@
+exp_id: e3c_long_horizon
+description: >
+  FOLLOW-UP to E3 (docs/04d): in the near-one environment at alpha = 0.1 the
+  `anti` rule leaves t90 censored in 31-78% of runs at tau = 150, so its t90
+  test was not evaluable. Same cells with tau = alpha * T = 300 for all three
+  rules (paired by CRN). Documented deviation from horizon_c = 150.
+
+base:
+  env: {name: linear, preset: near one, n_action: 10, gap: 0.1}
+  population: {runs: 200, size: 200}
+  rl: {name: cl, alpha: 0.1}
+  coupling: {name: success, beta: 0.05, partners: complete}
+  train: {steps: null, horizon_c: 300, log_every: 100}
+  seed: 0
+
+grid:
+  coupling.name: [success, neutral_matched, anti]
+  coupling.beta: [0.05, 0.2]
